@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b22"><title>DanEarn</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6f4;color:#17231d}
+    header{background:#102b22;color:white;padding:22px 18px}header h1{margin:0;font-size:25px}
+    header p{margin:6px 0 0;color:#c8ded1}.wrap{max-width:760px;margin:22px auto;padding:0 14px}
+    .card{background:white;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #102b2210}
+    input,button{width:100%;padding:13px;border-radius:9px;border:1px solid #ccd7d0;margin:7px 0;font-size:16px}
+    button{background:#14764e;color:white;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#e5eee9;color:#17412e}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{color:#627268;font-size:14px}
+    .hidden{display:none}.task{border-top:1px solid #e5ece7;padding:12px 0}.status{font-size:13px;color:#64756b}
+    #message{padding:10px;border-radius:8px;background:#edf5ef;white-space:pre-wrap}
+  </style>
+</head>
+<body>
+<header><h1>DanEarn</h1><p>Complete Tasks. Earn Rewards. Get Paid.</p></header>
+<main class="wrap">
+  <section class="card" id="auth">
+    <h2>Welcome to DanEarn</h2>
+    <p class="muted">Create an account or sign in.</p>
+    <input id="email" type="email" placeholder="Email address" autocomplete="email">
+    <input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password">
+    <div class="row"><button id="signup">Create account</button><button class="secondary" id="login">Sign in</button></div>
+  </section>
+  <section class="card hidden" id="app">
+    <h2>Your dashboard</h2><p id="welcome"></p>
+    <p><b>Available balance:</b> ₦<span id="balance">0.00</span></p>
+    <p class="muted">Your balance is calculated and updated by trusted server-side processes. This starter does not credit rewards automatically.</p>
+    <h3>Available tasks</h3><div id="tasks"><p class="muted">Loading tasks…</p></div>
+    <h3>Request a withdrawal</h3>
+    <input id="amount" type="number" min="1" step="1" placeholder="Amount in NGN">
+    <input id="payoutNote" type="text" maxlength="120" placeholder="Payout details reference (do not enter PIN or OTP)">
+    <button id="withdraw">Submit withdrawal request</button>
+    <button class="secondary" id="logout">Sign out</button>
+  </section>
+  <section class="card"><div id="message">DanEarn starter is ready. Firebase connection will be checked after sign-in.</div></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
